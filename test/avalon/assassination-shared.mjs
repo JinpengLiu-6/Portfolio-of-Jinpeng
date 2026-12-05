@@ -14,11 +14,12 @@ export async function concurrentAssassination(store){
   s=await state(assassin);const before=s.turn;
   const results=await Promise.allSettled([action(assassin,{type:'assassinate',target:loyal},before),action(assassin,{type:'assassinate',target:loyal},before)]);
   assert.equal(results.filter(r=>r.status==='fulfilled').length,1);
-  for(const p of players){const v=await state(p);assert.equal(v.phase,'vote');assert.equal(v.submitted,1);assert.equal(v.assassinationUsed,true);assert.equal(v.canAssassinate,false);assert.ok(v.players.every(p=>!('role' in p)));}
+  for(const p of players){const v=await state(p);assert.equal(v.phase,'end');assert.equal(v.winner,'good');assert.equal(v.submitted,0);assert.equal(v.assassinationUsed,true);assert.equal(v.canAssassinate,false);assert.ok(v.players.every(p=>'role' in p));}
   await assert.rejects(()=>action(players[1],{type:'vote',yes:true},before),e=>e.status===409);
   await assert.rejects(()=>action(assassin,{type:'assassinate',target:loyal}),/机会已用尽/);
-  for(const p of players.slice(1))await action(p,{type:'vote',yes:true});assert.equal((await state(host)).history.at(-1).approve,7);
-  await action(host,{type:'end'});await action(host,{type:'reset'});
+  await assert.rejects(()=>action(players[1],{type:'vote',yes:true}));
+  assert.deepEqual((await state(host)).history,[]);
+  await action(host,{type:'reset'});
   for(const p of players)await action(p,{type:'ready'});await action(host,{type:'start'});
   const next=await Promise.all(players.map(state));assert.ok(next.every(v=>!v.assassinationUsed));assert.equal(next.filter(v=>v.canAssassinate).length,1);
   await assert.rejects(()=>action(assassin,{type:'assassinate',target:loyal},before),e=>e.status===409);
