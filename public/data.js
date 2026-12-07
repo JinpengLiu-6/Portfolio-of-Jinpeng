@@ -6,15 +6,16 @@
   const profile = {
     name: "Jinpeng Liu",
     handle: "jinpeng",
-    role: "Product-Oriented Front-End Engineer",
+    role: "Game Designer",
     avatar: "/jinpeng-portrait.png",
-    tagline: "Product-minded front-end engineer who turns complex problems into clear, usable digital products.",
+    tagline: "I design game rules and levels. In Path Drop, players turn falling blocks into a bridge their traveller can walk across.",
     identity:
-      "Not just a developer. A product-minded engineer who can understand users, design solutions, and build them into working products.",
+      "I turn a rule into a playable prototype, then look at what the player can see, choose and learn from each move.",
     status: {
-      state: "Open to 2026 opportunities",
+      state: "Seeking game design roles in mainland China",
       availableFrom: "2026-09-12",
-      seeking: "Front-End Engineering, Software Engineering, Full-Stack Development, and Product Engineering roles",
+      seeking: "Gameplay, systems and level design",
+      targetMarket: "Mainland China",
       location: "Paris, France",
       relocation: "Open to relocation",
     },
@@ -27,42 +28,40 @@
     about: {
       title: "About Jinpeng",
       short:
-        "Product-minded front-end engineer who turns complex problems into clear, usable digital products.",
+        "I like the moment a player figures out a rule by trying it.",
       paragraphs: [
-        "I am a product-oriented Front-End Engineer with a background in Computer Science and Human-Computer Interaction.",
-        "My strength is not only writing code, but understanding why a product should exist, who it serves, and how to make it easier to use. Through my projects and internships, I have worked across front-end development, full-stack development, UX research, UI design, automation, and product thinking.",
-        "I enjoy building products that solve real problems. I like transforming complex workflows into intuitive digital experiences, especially when I can see the final product being used by real people.",
-        "My current focus is front-end engineering, especially React-based product development. In the long term, I want to grow toward product engineering and product management, where I can connect users, business needs, and technical teams.",
+        "I studied computer science and human-computer interaction in France. My engineering background lets me try out a design myself and see how a rule feels in play.",
+        "I designed and built Path Drop, a WeChat puzzle game with 30 levels. The first level gives players a gap and a straight block. When the traveller walks across, they see what counts as a bridge.",
+        "In my online adaptation of Avalon, everyone needs to know when voting is over, but nobody should see another player's ballot. Deciding what to reveal is as much a design choice as setting the rules of a round.",
+        "I'm looking for game design roles in mainland China, especially in gameplay, systems and level design.",
       ],
       tags: [
-        "Frontend-focused",
-        "Product-minded",
-        "UX-aware",
-        "Problem solver",
-        "AI-assisted builder",
-        "Multicultural background",
-        "Builder of useful products",
+        "Gameplay design",
+        "Puzzle levels",
+        "Multiplayer systems",
+        "Playable prototypes",
+        "Player experience",
       ],
     },
     resume: {
       title: "Resume Preview",
       summary:
-        "Product-Oriented Front-End Engineer with experience in UX/UI design and full-stack development.",
+        "Game designer seeking a role in mainland China, with a background in computer science and human-computer interaction.",
       body:
-        "I have built production-ready web applications, redesigned enterprise interfaces, automated internal workflows, and created personal products from real user pain points.",
+        "I designed and built Path Drop, a 30-level WeChat puzzle game, and adapted Avalon's hidden roles and voting for online play. At the Paris AI Gaming Hack, I built the character selection screen, lobby and combat interface for Goblin King Heist.",
       focus: [
-        "Front-End Engineering",
-        "Product Engineering",
-        "Full-Stack Web Development",
-        "UX/UI-Driven Product Development",
+        "Gameplay design",
+        "Systems design",
+        "Level design",
+        "Playable prototypes",
       ],
       strength:
-        "I can understand a problem from both the user side and the developer side, then propose practical solutions and implement them.",
+        "I can take a rule from paper to a playable build and make its outcome clear to the player.",
       quickSummary: [
-        { k: "Frontend", v: "React, Vue.js, JavaScript, TypeScript" },
-        { k: "Backend", v: "Java, Spring Boot, Python, FastAPI" },
-        { k: "Design", v: "Figma, UX Research, UI Design, Prototyping" },
-        { k: "Tools", v: "Git, Docker, Jira, AI-assisted development" },
+        { k: "Gameplay", v: "Puzzle mechanics, level progression" },
+        { k: "Multiplayer", v: "Hidden information, voting, player feedback" },
+        { k: "Prototyping", v: "Cocos Creator, TypeScript, Figma" },
+        { k: "Engineering", v: "React, Vue.js, Java, Python" },
       ],
       downloadLabel: "Download CV",
     },
@@ -149,6 +148,24 @@
       accent: "var(--ac)",
     },
     {
+      id: "gaming-hackathon",
+      company: "{Tech: Europe} AI Gaming Hack",
+      title: "Game Front-End Developer · Red Box",
+      kind: "Team project",
+      period: "26 Sep 2026",
+      location: "Paris, France",
+      projectId: "goblin-king-heist",
+      eventUrl: "https://hackathons.techeurope.io/events/tech-europe-ai-gaming-hack",
+      summary: "I joined Red Box at the Paris AI Gaming Hack. The event lists CELESTAI as our team's entry. My front-end work on Goblin King Heist that day let players choose a hero, join a crew and follow their teammates through the dungeon.",
+      points: [
+        "Built the character selection screen, game lobby and in-game HUD in React and TypeScript.",
+        "Connected keyboard and mouse controls to the shared Colyseus room. The canvas and HUD read the same positions, objectives and ability cooldowns.",
+        "Handled the wait for the first server update and packaged the playable browser build for itch.io.",
+      ],
+      stack: ["React", "TypeScript", "Canvas 2D", "Colyseus"],
+      accent: "var(--warn)",
+    },
+    {
       id: "bunsik",
       company: "Bunsik Dragon",
       title: "Full-Stack Developer Intern",
@@ -215,7 +232,93 @@
     },
   ];
 
+  const avalonUrl = "/avalon/";
   const projects = [
+    {
+      id: "avalon",
+      name: "Avalon Online",
+      kind: "Multiplayer web game",
+      year: "Nov 2026",
+      accent: "var(--ok)",
+      tags: ["Game Design", "Multiplayer", "JavaScript", "Redis"],
+      oneliner: "A round table for 5 to 10 friends on a voice call. Each player gets a private role and casts a ballot on their phone.",
+      playUrl: avalonUrl,
+      playLabel: "Play Avalon",
+      screenFormat: "portrait",
+      images: [
+        { src: "/projects/avalon/cover.webp", label: "Avalon Online cover art", labelZh: "阿瓦隆 · 圆桌之间宣传图" },
+        { src: "/projects/avalon/entry.webp", label: "Create or join a room", labelZh: "创建或加入房间" },
+        { src: "/projects/avalon/lobby.webp", label: "Five players at the table", labelZh: "五名玩家准备就绪" },
+        { src: "/projects/avalon/ballot.webp", label: "A private team ballot", labelZh: "匿名组队投票" },
+      ],
+      problem: "Dealing secret roles and counting votes over a voice call puts one friend on moderator duty. Reading individual votes aloud also gives the table information the game is meant to conceal.",
+      solution: "Players join with a six-digit code. The app deals private role cards, collects team votes and mission cards, and reveals the totals. Discussion stays on the group's usual voice call.",
+      architecture: [
+        { label: "Player view", desc: "Each seat receives its own role clues and the actions available on that turn." },
+        { label: "Room state", desc: "A server-side rules engine resolves teams, votes, missions and the assassin's choice." },
+        { label: "Reconnect", desc: "Redis holds the current turn. Refreshing the page brings a player back to their seat." },
+      ],
+      challenges: [
+        "Keep hidden identities and individual ballots out of other players' responses.",
+        "Accept simultaneous submissions once and show every player the same result.",
+      ],
+      lessons: "A shared round needs two distinct views. The table can see that voting is complete while each player sees only the choices they are entitled to make.",
+    },
+    {
+      id: "path-drop",
+      name: "Path Drop",
+      kind: "WeChat Mini Game",
+      year: "Oct 2026",
+      accent: "var(--warn)",
+      tags: ["Puzzle Design", "Cocos Creator", "TypeScript", "Pathfinding"],
+      oneliner: "Rotate and drop blocks to build a bridge. When the path connects, a little traveller walks across it to the flag.",
+      screenFormat: "portrait",
+      images: [
+        { src: "/projects/path-drop/cover.webp", label: "Path Drop promotional artwork", labelZh: "搭路吧宣传图" },
+        { src: "/projects/path-drop/placement.webp", label: "Placing the first bridge", labelZh: "把第一块桥面铺进缺口" },
+        { src: "/projects/path-drop/crossing.webp", label: "The traveller crosses", labelZh: "小方沿接通的桥面前进" },
+        { src: "/projects/path-drop/daily.webp", label: "The daily challenge", labelZh: "每日挑战的地形与方块队列" },
+      ],
+      problem: "Two blocks can touch and still leave a step too high to climb. The puzzle needed a way to show which part of a player's construction the traveller could actually walk on.",
+      solution: "I designed and built a portrait puzzle game for WeChat. Each piece stays where it lands. Completing a walkable surface sets the traveller in motion, with 30 campaign levels and a daily challenge.",
+      architecture: [
+        { label: "Terrain", desc: "A grid records fixed ground and placed blocks. Each new piece changes the surfaces the traveller can stand on." },
+        { label: "Route check", desc: "A breadth-first search follows valid steps from the starting tile to the flag. The traveller walks the path it finds." },
+        { label: "Progression", desc: "Campaign levels track stars and unlock the next puzzle. The daily board gives players a shared piece sequence." },
+      ],
+      challenges: [
+        "Apply the same step-height and clearance rules to the route check and the walking animation.",
+        "Fit rotation, movement and drop controls below the board and keep the landing preview visible on a phone.",
+      ],
+      lessons: "The traveller's first crossing doubles as the tutorial. Watching one horizontal block become a bridge makes the goal of the next puzzle clear.",
+    },
+    {
+      id: "goblin-king-heist",
+      name: "Goblin King Heist",
+      kind: "Hackathon game",
+      year: "Sep 2026",
+      accent: "var(--warn)",
+      tags: ["Co-op", "React", "TypeScript", "Canvas 2D"],
+      oneliner: "A five-hero treasure heist played in the browser. The crew has seven minutes to identify the real crates, bring them home and defeat the king.",
+      screenFormat: "landscape",
+      images: [
+        { src: "/projects/goblin-king-heist/cover.webp", label: "Goblin King Heist game art", labelZh: "Goblin King Heist 游戏原画" },
+        { src: "/projects/goblin-king-heist/crew.webp", label: "Choose a hero and a specialty", labelZh: "选择英雄并查看专长" },
+        { src: "/projects/goblin-king-heist/arena.webp", label: "The crew leaves the extraction base", labelZh: "小队从撤离基地出发" },
+      ],
+      problem: "Treasure and traps look alike until someone scans a crate. While one player carries the loot, the rest need to see who needs cover and where the next threat is coming from.",
+      solution: "Our team built a cooperative dungeon heist with five playable roles and three waves. I developed the browser interface from character selection through combat, including the squad roster, boss warnings and ability cooldowns.",
+      architecture: [
+        { label: "Lobby", desc: "Players select a class and join their crew. Bots fill vacant seats for smaller groups." },
+        { label: "Arena", desc: "The canvas draws the map and heroes. React displays the squad, objectives and abilities around it." },
+        { label: "Multiplayer", desc: "The client sends player inputs to a Colyseus room and renders the server's view of what each player can see." },
+      ],
+      challenges: [
+        "Display a useful lobby while the client waits for the first complete room update.",
+        "Keep keyboard controls responsive after players click a menu or HUD button.",
+      ],
+      lessons: "Using the same room update for the arena and the HUD kept both views consistent, even as the team changed the rules during the hackathon.",
+    },
     {
           id: "followjob",
           name: "FollowJob",
@@ -563,7 +666,7 @@
   const terminal = {
     prompt: "jinpeng@portfolio:~$",
     mission:
-      "I build products that solve real problems. My goal is to connect users, design, business needs, and technical implementation.",
+      "I design rules players can learn by acting on them. In Path Drop, the first bridge teaches the goal when the traveller walks across it.",
     strengths: [
       "frontend-development",
       "ui-design",
@@ -573,15 +676,8 @@
       "ai-assisted-development",
       "problem-solving",
     ],
-    focus: [
-      "Front-End Engineering",
-      "Product-Oriented Development",
-      "React-based Web Applications",
-      "AI-assisted Development",
-      "Interactive Portfolio Design",
-    ],
     why:
-      "Because I do not only identify problems. I analyze them, propose several possible solutions, compare trade-offs, and build the most practical one.",
+      "I can design a mechanic, build it and see whether the player gets the feedback they need. My puzzle and multiplayer projects show both the rules and how they feel in play.",
   };
 
   const modules = [
@@ -589,12 +685,13 @@
     { id: "about", name: "About Me", short: "About", icon: "book", desc: "Personal profile", accent: "var(--info)" },
     { id: "resume", name: "Resume Preview", short: "Resume", icon: "layers", desc: "Recruiter-ready summary", accent: "var(--ok)" },
     { id: "experience", name: "Experience Database", short: "Career", icon: "exp", desc: "Interactive career timeline", accent: "var(--info)" },
-    { id: "projects", name: "Project Laboratory", short: "Work", icon: "lab", desc: "Product case studies", accent: "var(--ok)" },
+    { id: "projects", name: "Project Laboratory", short: "Work", icon: "lab", desc: "Game and product case studies", accent: "var(--ok)" },
     { id: "skills", name: "Skill Stack", short: "Skills", icon: "skills", desc: "Grouped technical stack", accent: "var(--warn)" },
     { id: "languages", name: "Languages", short: "Languages", icon: "globe", desc: "Language proficiency", accent: "var(--ok)" },
     { id: "education", name: "Education", short: "Education", icon: "book", desc: "Academic background", accent: "var(--ac)" },
     { id: "assistant", name: "Recruiter Assistant", short: "Ask AI", icon: "ai", desc: "Ask anything about Jinpeng", accent: "var(--rose)" },
     { id: "contact", name: "Contact", short: "Contact", icon: "mail", desc: "Email, GitHub, LinkedIn", accent: "var(--ac-bright)" },
+    { id: "avalon", name: "Avalon", short: "Avalon", icon: "rook", desc: "Play the social deduction game", accent: "var(--ok)", href: avalonUrl },
     { id: "console", name: "Command Center", short: "Terminal", icon: "term", desc: "Terminal mode", accent: "var(--tx-1)" },
   ];
 

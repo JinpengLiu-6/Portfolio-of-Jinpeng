@@ -7,7 +7,7 @@
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
-    "test": "node --test test/avalon/*.test.mjs",
+    "test": "node --test test/avalon/*.test.mjs test/portfolio/*.test.mjs",
     "dev:avalon": "node scripts/avalon-dev.mjs"
   },
   "dependencies": {

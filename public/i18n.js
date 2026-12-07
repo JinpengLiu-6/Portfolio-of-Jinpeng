@@ -40,18 +40,20 @@
       "ui.mobile.status": "状态",
       "mission.eyebrow": "任务控制台",
       "mission.days": "天后可开始工作",
-      "mission.date": "2026年9月12日",
+      "mission.availableNow": "可随时到岗",
+      "mission.work": "查看作品集",
+      "mission.email": "邮箱",
       "mission.roles": "经历",
       "mission.products": "项目",
       "mission.skills": "技能",
       "mission.languages": "语言",
       "mission.seeking": "求职方向",
-      "mission.mobility": "流动性",
+      "mission.market": "意向地区",
       "mission.now": "当前",
-      "mission.nowText": "正在通过界面设计、业务理解和技术实现，构建以用户为中心的数字产品。",
+      "mission.nowText": "我关注玩家操作后能读懂什么：桥搭通了没有，自己的投票是否保密，队友何时需要掩护。",
       "mission.education": "教育",
       "mission.askTitle": "询问招聘助手",
-      "mission.askSub": "快速了解 Jinpeng 的匹配度、技术栈与项目经历。",
+      "mission.askSub": "了解我的游戏策划作品、可玩原型和到岗时间。",
       "about.eyebrow": "关于我.app",
       "about.identity": "核心身份",
       "about.tags": "个人标签",
@@ -61,9 +63,12 @@
       "resume.summary": "快速概览",
       "experience.eyebrow": "经历数据库",
       "experience.rows": "行",
+      "experience.back": "返回经历",
+      "experience.event": "赛事与参赛名单",
+      "case.fullImage": "查看原图",
       "projects.eyebrow": "项目实验室",
-      "projects.title": "产品与工程项目",
-      "projects.subtitle": "这里展示产品想法、企业 UX、前端实验和早期项目。打开任意项目即可查看完整案例。",
+      "projects.title": "游戏与项目作品集",
+      "projects.subtitle": "从益智关卡、社交推理到多人合作，也收录了早期的产品设计与工程项目。",
       "projects.open": "打开案例",
       "case.back": "实验室",
       "case.problem": "问题",
@@ -92,15 +97,14 @@
       "assistant.title": "招聘助手",
       "assistant.status.live": "实时 AI",
       "assistant.status.local": "作品集知识库",
-      "assistant.hello": "你好，我是 Jinpeng 的招聘助手。你可以询问他的经历、项目、技术栈或可用时间。",
+      "assistant.hello": "你好，我是 Jinpeng 的招聘助手。你可以问我他的求职方向、《搭路吧》的关卡设计，或他在黑客松里具体负责了什么。",
       "assistant.placeholder": "询问 Jinpeng...",
-      "assistant.fallback": "Jinpeng 是一名具备 HCI 背景的产品型前端工程师，熟悉 React/TypeScript 前端和 Java/Python 后端，2026年9月12日起可开始工作。可通过 jp.liu87@gmail.com 联系他。",
       "assistant.unsure": "我可以根据作品集资料回答项目、经历、技术栈、可用时间和联系方式相关问题。",
-      "assistant.suggest.0": "Jinpeng 适合前端岗位吗？",
-      "assistant.suggest.1": "他为什么是产品型工程师？",
-      "assistant.suggest.2": "他有全栈经验吗？",
+      "assistant.suggest.0": "Jinpeng 想找哪类游戏策划岗位？",
+      "assistant.suggest.1": "《搭路吧》的第一关怎么教玩家搭桥？",
+      "assistant.suggest.2": "他在巴黎黑客松里负责什么？",
       "assistant.suggest.3": "他什么时候可以开始工作？在哪里？",
-      "assistant.suggest.4": "UX/HCI 背景如何帮助他成为更好的工程师？",
+      "assistant.suggest.4": "《阿瓦隆》怎样让玩家匿名投票？",
       "terminal.sys": "Jinpeng OS - 命令中心  v1.0.0",
       "terminal.helpHint": "输入 'help' 查看命令列表。",
       "terminal.helpTitle": "可用命令：",
@@ -108,9 +112,9 @@
       "terminal.help.ls": "列出所有模块",
       "terminal.help.open": "打开模块，例如 open projects 或 open ai",
       "terminal.help.experience": "职业经历",
-      "terminal.help.projects": "产品案例",
+      "terminal.help.projects": "游戏与产品案例",
       "terminal.help.skills": "技术技能",
-      "terminal.help.mission": "产品使命",
+      "terminal.help.mission": "设计理念",
       "terminal.help.strengths": "核心优势",
       "terminal.help.focus": "当前关注方向",
       "terminal.help.why": "为什么选择 Jinpeng",
@@ -127,15 +131,13 @@
       "terminal.launching": "正在打开",
       "terminal.noModule": "没有这个模块",
       "terminal.try": "可以尝试：",
-      "terminal.availableFrom": "可从",
+      "terminal.availableFrom": "可到岗日期",
       "terminal.sudo": "尝试得不错。Jinpeng 拥有 root 权限，访客拥有读取权限。",
       "terminal.hello": "你好。可以输入 'whoami'、'open projects' 或 'open ai'。",
       "terminal.commandNotFound": "未找到命令：",
       "terminal.typeHelp": "输入 'help' 查看可用命令。",
       "contact.eyebrow": "联系方式",
-      "contact.title": "一起做有用的产品。",
-      "contact.subtitle": "我正在寻找 2026 年以下方向的机会：",
-      "contact.targets": "前端工程|软件工程|全栈开发|产品工程",
+      "contact.title": "联系我",
       "contact.location": "所在地",
       "contact.phone": "电话",
     },
@@ -143,6 +145,10 @@
 
   function t(key, fallback) {
     return (dict[lang] && dict[lang][key]) || fallback || key;
+  }
+
+  function formatDate(date) {
+    return date.toLocaleDateString(lang === "zh" ? "zh-CN" : "en-GB", { year: "numeric", month: "long", day: "numeric" });
   }
 
   function merge(target, patch) {
@@ -165,37 +171,38 @@
     if (!jp) return;
 
     merge(jp.profile, {
-      role: "产品型前端工程师",
-      tagline: "将复杂问题转化为清晰、可用数字产品的产品型前端工程师。",
-      identity: "不只是写代码的开发者，而是能理解产品为什么存在、服务谁、以及如何让它更好用的工程师。",
+      role: "游戏策划",
+      tagline: "我设计玩法和关卡。在《搭路吧》里，玩家用落下的方块搭桥，小方能不能走到对岸，就是对这次搭建最直观的反馈。",
+      identity: "我习惯先把规则做成能玩的原型，再看玩家每一步能看到什么、能做什么，以及能从结果里学到什么。",
       status: {
-        state: "开放 2026 年机会",
-        seeking: "前端工程、软件工程、全栈开发与产品工程岗位",
+        state: "求职中，优先国内游戏策划岗位",
+        seeking: "玩法策划、系统策划、关卡策划",
+        targetMarket: "中国大陆",
         location: "法国巴黎",
         relocation: "可接受异地工作 / 搬迁",
       },
       about: {
         title: "关于 Jinpeng",
-        short: "将复杂问题转化为清晰、可用数字产品的产品型前端工程师。",
+        short: "我喜欢玩家亲手试一下、突然明白规则的那一刻。",
         paragraphs: [
-          "我是一名产品导向的前端工程师，拥有计算机科学和人机交互背景。",
-          "我的优势不只是写代码，而是理解一个产品为什么存在、服务谁、以及怎样让它更好用。通过项目和实习，我实践过前端开发、全栈开发、UX 研究、UI 设计、自动化工具和产品思考。",
-          "我喜欢构建真正解决问题的产品，尤其是把复杂流程转化为直观数字体验，并看到真实用户使用它们。",
-          "我目前专注于前端工程，尤其是 React 产品开发。长期来看，我希望成长为能连接用户、业务需求和技术团队的产品工程师。",
+          "我在法国学习了计算机科学和人机交互。工程背景让我能自己把想法做出来，亲手试一试一条规则玩起来是什么感觉。",
+          "我独立设计开发了有 30 个主线关卡的微信益智小游戏《搭路吧》。第一关只给玩家一道缺口和一根长条。等小方走过桥面，玩家就知道什么样的路才算搭通。",
+          "把《阿瓦隆》搬到线上时，我关心的是另一种反馈：全桌都要知道投票结束了，但谁也不该看到别人的选票。决定让玩家看到什么，也是回合设计的一部分。",
+          "我目前优先寻找国内的游戏策划岗位，尤其关注玩法、系统和关卡设计。",
         ],
-        tags: ["前端导向", "产品思维", "理解 UX", "问题解决者", "AI 辅助开发", "多文化背景", "构建有用产品"],
+        tags: ["玩法设计", "益智关卡", "多人系统", "可玩原型", "玩家体验"],
       },
       resume: {
         title: "简历预览",
-        summary: "具备 UX/UI 设计和全栈开发经验的产品型前端工程师。",
-        body: "我做过可上线的 Web 应用、企业界面重设计、内部流程自动化，也从真实痛点出发构建个人产品。",
-        focus: ["前端工程", "产品工程", "全栈 Web 开发", "UX/UI 驱动的产品开发"],
-        strength: "我能同时从用户和开发者视角理解问题，提出可落地方案，并把它实现出来。",
+        summary: "游戏策划方向，优先考虑国内岗位，具备计算机科学和人机交互背景。",
+        body: "我独立设计开发了有 30 个主线关卡的微信小游戏《搭路吧》，也把《阿瓦隆》的隐藏身份和投票流程做成了联机玩法。在巴黎 AI 游戏黑客松，我负责 Goblin King Heist 的选角、大厅和战斗界面。",
+        focus: ["玩法策划", "系统策划", "关卡策划", "可玩原型"],
+        strength: "我能把纸面上的规则做成可玩的版本，并通过反馈让玩家看懂自己这一手改变了什么。",
         quickSummary: [
-          { k: "前端", v: "React, Vue.js, JavaScript, TypeScript" },
-          { k: "后端", v: "Java, Spring Boot, Python, FastAPI" },
-          { k: "设计", v: "Figma, UX Research, UI Design, Prototyping" },
-          { k: "工具", v: "Git, Docker, Jira, AI-assisted development" },
+          { k: "玩法", v: "益智机制、关卡推进" },
+          { k: "多人系统", v: "隐藏信息、投票、玩家反馈" },
+          { k: "原型", v: "Cocos Creator、TypeScript、Figma" },
+          { k: "工程", v: "React、Vue.js、Java、Python" },
         ],
         downloadLabel: "下载简历",
       },
@@ -226,6 +233,19 @@
     ].forEach((patch, i) => merge(jp.profile.languages[i], patch));
 
     const exp = byId(jp.experience);
+    merge(exp["gaming-hackathon"], {
+      company: "{Tech: Europe} AI 游戏黑客松",
+      title: "游戏前端开发 · Red Box 团队",
+      kind: "团队项目",
+      period: "2026年9月26日",
+      location: "法国巴黎",
+      summary: "我在巴黎参加了 AI Gaming Hack，是 Red Box 团队的一员。赛事名录收录的团队作品是 CELESTAI。比赛当天，我为 Goblin King Heist 开发了浏览器客户端，让玩家能选英雄、组队，并在地牢里看清队友的位置和状态。",
+      points: [
+        "用 React 和 TypeScript 实现选角、大厅和对战界面，展示队员状态、首领动作和技能冷却。",
+        "将键鼠操作接入 Colyseus 联机房间，让地图上的角色位置和界面的任务进度跟随同一份服务器状态更新。",
+        "处理玩家入房后等待首帧数据时的界面状态，并将可玩版本打包为 itch.io 的浏览器游戏格式。",
+      ],
+    });
     merge(exp.hxd, {
       title: "前端开发实习生",
       kind: "产品 + 前端",
@@ -270,6 +290,59 @@
     });
 
     const projects = byId(jp.projects);
+    merge(projects.avalon, {
+      name: "阿瓦隆 · 圆桌之间",
+      kind: "多人联机网页游戏",
+      year: "2026年11月",
+      tags: ["游戏设计", "多人联机", "JavaScript", "Redis"],
+      oneliner: "5 至 10 位朋友在语音里推理，在各自的手机上查看身份、组队和投票。",
+      playLabel: "进入阿瓦隆",
+      problem: "在语音通话里玩阿瓦隆，总要有一个人代发身份、组织投票、记录任务。逐个念票还容易泄露本该保密的信息。",
+      solution: "朋友输入六位房间码就能入座。游戏负责分发身份牌、收取组队票和任务牌，只向全桌公布汇总结果，讨论则留在大家熟悉的语音软件里。",
+      architecture: [
+        { label: "玩家视角", desc: "每个座位单独接收自己的身份线索，以及本回合可以执行的操作。" },
+        { label: "对局规则", desc: "服务端负责组队、表决、任务结算和刺杀判定。" },
+        { label: "回到座位", desc: "Redis 保存当前回合，刷新页面后玩家可以回到原来的座位。" },
+      ],
+      challenges: ["按座位控制可见信息，保护隐藏身份与个人票型。", "多人同时提交时，每份选择只计一次，所有人看到一致的结果。"],
+      lessons: "同一次表决需要两种视角。公共界面告诉全桌投票进度，私人界面只呈现这位玩家此刻能做的选择。",
+    });
+    merge(projects["path-drop"], {
+      name: "搭路吧",
+      kind: "微信小游戏",
+      year: "2026年10月",
+      tags: ["益智玩法", "Cocos Creator", "TypeScript", "寻路算法"],
+      oneliner: "旋转、落下方块，给小方搭一条路。接通的那一刻，它会自己走向对岸的旗子。",
+      problem: "方块挨在一起，小方却未必走得过去。一级台阶的高度、头顶的空间，都可能决定眼前这座桥能不能通。",
+      solution: "我独立设计开发了这款竖屏益智游戏。落下的方块会留在棋盘上成为地形，路一搭通，小方就会出发。除了 30 个主线关卡，玩家还能尝试每日挑战。",
+      architecture: [
+        { label: "搭建地形", desc: "网格分别记录固定地基和玩家落下的方块，每次落块都会改变可站立的位置。" },
+        { label: "检测路线", desc: "用广度优先搜索从起点逐步检查可走的台阶，找到的路线也用于驱动小方行走。" },
+        { label: "关卡进度", desc: "主线记录星数并逐关解锁；每日挑战则给玩家同一套地形和出块顺序。" },
+      ],
+      challenges: ["让寻路判定和行走动画遵守同样的台阶高度与净空要求。", "在手机上给旋转、移动、落块留出足够的触控空间，同时让玩家看清落点。"],
+      lessons: "小方第一次走过桥面，也是最直观的教学。玩家亲眼看见一块横条填平缺口，就能理解下一关要搭出什么。",
+    });
+    merge(projects["goblin-king-heist"], {
+      kind: "黑客松游戏",
+      year: "2026年9月",
+      tags: ["合作玩法", "React", "TypeScript", "Canvas 2D"],
+      oneliner: "五名英雄，七分钟。队员要辨认真宝箱、把战利品带回基地，并在最后一波击败守卫宝库的国王。",
+      problem: "扫描前，真宝箱和陷阱看起来一模一样。队友搬运宝箱时，其他人要能看清谁需要掩护、下一次攻击来自哪里。",
+      solution: "团队做出了有五种职业、三波挑战的联机原型。我负责从选角到实战的浏览器界面，包括小队状态、首领预警与技能冷却提示。",
+      architecture: [
+        { label: "组队大厅", desc: "玩家选择职业后加入队伍，空缺的席位由机器人补上。" },
+        { label: "战场画面", desc: "Canvas 绘制地图与角色，React 在战场周围呈现小队、目标及技能状态。" },
+        { label: "联机同步", desc: "客户端把玩家输入发到 Colyseus 房间，再按服务器返回的可见状态绘制游戏。" },
+      ],
+      challenges: ["在房间首份完整数据到达前，让玩家能看到大厅并了解当前状态。", "玩家点过菜单或战斗界面后，键盘仍能立即响应操作。"],
+      lessons: "战场与状态栏读取同一份房间数据，团队在比赛当天调整规则时，两处显示也能保持一致。",
+    });
+    for (const project of jp.projects) {
+      for (const image of project.images || []) {
+        if (image.labelZh) image.label = image.labelZh;
+      }
+    }
     merge(projects.followjob, {
       kind: "个人产品",
       oneliner: "一个从真实求职痛点出发构建的职位申请追踪产品。",
@@ -382,10 +455,9 @@
     byId(jp.skills)["ai-dev"].blurb = "使用 AI 工具加速实现，同时保持产品判断。";
 
     merge(jp.terminal, {
-      mission: "我构建解决真实问题的产品。目标是连接用户、设计、业务需求和技术实现。",
+      mission: "我希望玩家能通过操作理解规则。《搭路吧》的第一座桥就是教学：小方走过去，玩家就知道自己做对了什么。",
       strengths: ["前端开发", "UI 设计", "产品思维", "UX 研究", "全栈理解", "AI 辅助开发", "问题解决"],
-      focus: ["前端工程", "产品导向开发", "React Web 应用", "AI 辅助开发", "交互式作品集设计"],
-      why: "因为我不只是发现问题。我会分析问题，提出多种方案，比较取舍，并构建最实用的版本。",
+      why: "我能设计机制、实现原型，再判断玩家收到的反馈够不够清楚。我的益智和多人游戏既展示规则，也展示实际玩起来的效果。",
     });
 
     const modules = byId(jp.modules);
@@ -393,21 +465,30 @@
     merge(modules.about, { name: "关于我", short: "关于", desc: "个人简介" });
     merge(modules.resume, { name: "简历预览", short: "简历", desc: "面向招聘者的概览" });
     merge(modules.experience, { name: "经历数据库", short: "经历", desc: "交互式职业时间线" });
-    merge(modules.projects, { name: "项目实验室", short: "项目", desc: "产品案例研究" });
+    merge(modules.projects, { name: "项目实验室", short: "项目", desc: "游戏与产品案例" });
     merge(modules.skills, { name: "技能栈", short: "技能", desc: "分组技术栈" });
     merge(modules.languages, { name: "语言", short: "语言", desc: "语言能力" });
     merge(modules.education, { name: "教育", short: "教育", desc: "教育背景" });
     merge(modules.assistant, { name: "招聘助手", short: "问 AI", desc: "询问 Jinpeng 的任何信息" });
     merge(modules.contact, { name: "联系", short: "联系", desc: "邮箱、GitHub、LinkedIn" });
+    merge(modules.avalon, { name: "阿瓦隆", short: "阿瓦隆", desc: "进入圆桌之间联机游戏" });
     merge(modules.console, { name: "命令中心", short: "终端", desc: "终端模式" });
   }
 
-  if (lang === "zh") applyZh();
+  if (lang === "zh") {
+    applyZh();
+    document.title = "Jinpeng Liu | 游戏策划作品集";
+    for (const meta of document.querySelectorAll('meta[property="og:title"]')) meta.content = document.title;
+    for (const meta of document.querySelectorAll('meta[name="description"], meta[property="og:description"]')) {
+      meta.content = "Jinpeng Liu 的游戏策划作品集，收录益智关卡、多人系统和可玩原型，优先寻找国内游戏策划岗位。";
+    }
+  }
 
   document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
   window.JP_LANG = lang;
   window.JP_I18N = {
     lang,
     t,
+    formatDate,
   };
 })();

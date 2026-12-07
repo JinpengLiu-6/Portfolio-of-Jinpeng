@@ -15,6 +15,7 @@ const MOBILE_ICON_TONES = {
   education: ["#8bd450", "#2f6b38", "rgba(139,212,80,0.34)"],
   assistant: ["#3ee0a0", "#12665c", "rgba(62,224,160,0.44)"],
   contact: ["#2dd4bf", "#0f766e", "rgba(45,212,191,0.38)"],
+  avalon: ["#28796a", "#16453e", "rgba(40,121,106,0.40)", "#f5ebd6"],
   console: ["#111b17", "#050807", "rgba(22,184,127,0.45)", "#3ee0a0"],
 };
 
@@ -23,11 +24,16 @@ function mobileIconStyle(id) {
   return { "--m-a": tone[0], "--m-b": tone[1], "--m-glow": tone[2], "--m-fg": tone[3] || "#fff" };
 }
 
+function AppShortcut({ mod, onOpen, children, ...props }) {
+  if (mod.href) return <a {...props} href={mod.href}>{children}</a>;
+  return <button {...props} onClick={() => onOpen(mod.id)}>{children}</button>;
+}
+
 function MobileOS({ modules, profile, win, now, openModule, closeWin, openPalette }) {
   const Content = win ? window.JP_MODULES[win.id] : null;
   const mod = win ? modules.find((m) => m.id === win.id) : null;
   const time = now.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
-  const date = now.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+  const date = now.toLocaleDateString(window.JP_LANG === "zh" ? "zh-CN" : "en-GB", { weekday: "short", day: "numeric", month: "short" });
   const dockIds = ["mission", "projects", "assistant", "contact"];
   const mobileHiddenIds = ["console"];
   const dockModules = dockIds.map((id) => modules.find((m) => m.id === id)).filter(Boolean);
@@ -88,10 +94,10 @@ function MobileOS({ modules, profile, win, now, openModule, closeWin, openPalett
 
         <div className="jp-ios-grid">
           {appModules.map((m) => (
-            <button key={m.id} className="jp-ios-icon-btn" onClick={() => openModule(m.id)}>
+            <AppShortcut key={m.id} mod={m} onOpen={openModule} className="jp-ios-icon-btn">
               <span className="jp-ios-icon" style={mobileIconStyle(m.id)}><Icon name={m.icon} size={24} /></span>
               <span>{m.name}</span>
-            </button>
+            </AppShortcut>
           ))}
         </div>
       </div>
@@ -150,6 +156,11 @@ function App() {
   }, []);
 
   function openModule(id) {
+    const shortcut = modules.find((m) => m.id === id);
+    if (shortcut && shortcut.href) {
+      window.location.assign(shortcut.href);
+      return;
+    }
     setWins((w) => {
       const ex = w.find((x) => x.id === id);
       zRef.current += 1;
@@ -178,7 +189,7 @@ function App() {
   const openIds = wins.filter((w) => !w.minimized).map((w) => w.id);
   const activeMobileWin = isMobile ? wins.find((w) => !w.minimized && w.id !== "console") : null;
   const time = now.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
-  const date = now.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+  const date = now.toLocaleDateString(window.JP_LANG === "zh" ? "zh-CN" : "en-GB", { weekday: "short", day: "numeric", month: "short" });
   const t = (key, fallback) => window.JP_I18N ? window.JP_I18N.t(key, fallback) : (fallback || key);
 
   return (
@@ -233,12 +244,12 @@ function App() {
               {modules.map((m) => (
                 <React.Fragment key={m.id}>
                   {m.id === "console" && <div className="jp-dock-sep" />}
-                  <button className={"jp-dock-item" + (wins.some((w) => w.id === m.id) ? " open" : "")}
-                    onClick={() => openModule(m.id)} style={{ "--d-ac": m.accent }}>
+                  <AppShortcut mod={m} onOpen={openModule} aria-label={m.name}
+                    className={"jp-dock-item" + (wins.some((w) => w.id === m.id) ? " open" : "")} style={{ "--d-ac": m.accent }}>
                     <Icon name={m.icon} size={22} />
                     <span className="jp-dock-tip">{m.name}</span>
                     <span className="jp-dock-dot" />
-                  </button>
+                  </AppShortcut>
                 </React.Fragment>
               ))}
             </div>

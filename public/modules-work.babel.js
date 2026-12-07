@@ -32,8 +32,8 @@ function ProjectLab() {
     <div className="jp-mod pl">
       <div className="jp-mod-head">
         <div className="jp-eyebrow"><Icon name="lab" size={13} /> {t("projects.eyebrow", "PROJECT LABORATORY")}</div>
-        <h1 className="jp-h1">{t("projects.title", "Product & Engineering Projects")}</h1>
-        <p className="jp-sub">{t("projects.subtitle", "A collection of product ideas, enterprise UX work, frontend experiments and archive projects. Open any one for the full case study.")}</p>
+        <h1 className="jp-h1">{t("projects.title", "Games & selected projects")}</h1>
+        <p className="jp-sub">{t("projects.subtitle", "Puzzle levels, social deduction and co-op play, alongside earlier work in product design and engineering.")}</p>
       </div>
       <div className="pl-gallery">
         {projects.map((p) => (
@@ -58,7 +58,7 @@ function ProjectLab() {
   );
 }
 
-function CaseStudy({ proj, onBack }) {
+function CaseStudy({ proj, onBack, backLabel }) {
   const t = window.JP_I18N ? window.JP_I18N.t : (key, fallback) => fallback || key;
   const rootRef = uRW(null);
 
@@ -71,12 +71,15 @@ function CaseStudy({ proj, onBack }) {
   }, [proj.id]);
 
   return (
-    <div ref={rootRef} className="jp-mod cs" style={{ "--p-ac": proj.accent }}>
+    <div ref={rootRef} className="jp-mod cs" data-screen-format={proj.screenFormat} style={{ "--p-ac": proj.accent }}>
       <div className="cs-bar">
-        <button className="cs-back" onClick={onBack}><Icon name="arrowL" size={16} /> {t("case.back", "Laboratory")}</button>
+        <button className="cs-back" onClick={onBack}><Icon name="arrowL" size={16} /> {backLabel || t("case.back", "Laboratory")}</button>
         <div className="cs-bar-tags">
           {proj.tags.map((t) => <span key={t} className="pl-tag">{t}</span>)}
         </div>
+        {proj.playUrl && (
+          <a className="cs-action" href={proj.playUrl}>{proj.playLabel} <Icon name="arrow" size={16} /></a>
+        )}
       </div>
 
       <div className="cs-hero">
@@ -131,7 +134,13 @@ function CaseStudy({ proj, onBack }) {
             {(proj.images && proj.images.length ? proj.images.slice(1) : proj.screens.map((s) => ({ label: s }))).map((s) => (
               s.src ? (
                 <figure key={s.src} className="cs-screen">
-                  <img src={s.src} alt={s.label} />
+                  {proj.screenFormat ? (
+                    <a className="cs-full-image" href={s.src} target="_blank" rel="noopener"
+                      aria-label={t("case.fullImage", "View full image") + " · " + s.label}>
+                      <img src={s.src} alt={s.label} loading="lazy" />
+                      <span className="cs-enlarge" aria-hidden="true"><Icon name="max" size={14} /></span>
+                    </a>
+                  ) : <img src={s.src} alt={s.label} />}
                   <figcaption>{s.label}</figcaption>
                 </figure>
               ) : (

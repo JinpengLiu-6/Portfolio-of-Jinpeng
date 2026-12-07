@@ -116,6 +116,11 @@
 .jp-dock-item:hover { transform: translateY(-10px) scale(1.08); color: var(--tx-0);
   background: linear-gradient(180deg, rgba(255,255,255,0.09), rgba(255,255,255,0.03)); border-color: var(--line-3); }
 .jp-dock-item:active { transform: translateY(-4px) scale(1.0); }
+a.jp-dock-item, a.jp-ios-icon-btn { text-decoration: none; }
+a.jp-dock-item:focus-visible, a.jp-ios-icon-btn:focus-visible {
+  outline: 2px solid var(--ac-bright); outline-offset: 3px;
+}
+a.jp-dock-item:focus-visible .jp-dock-tip { opacity: 1; transform: translateX(-50%) translateY(0); }
 .jp-dock-item .jp-dock-dot { position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%);
   width: 4px; height: 4px; border-radius: 50%; background: var(--ac-bright); opacity: 0; transition: opacity 0.2s; }
 .jp-dock-item.open .jp-dock-dot { opacity: 1; }

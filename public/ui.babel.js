@@ -10,6 +10,7 @@ function Icon({ name, size = 18, stroke = 1.6, style }) {
     stroke: "currentColor", strokeWidth: stroke, strokeLinecap: "round",
     strokeLinejoin: "round", style };
   switch (name) {
+    case "rook": return <span aria-hidden="true" style={{ fontSize: size, lineHeight: 1, ...style }}>♜</span>;
     case "mission": return (<svg {...p}><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>);
     case "exp": return (<svg {...p}><path d="M4 5v14M4 7h10M4 12h14M4 17h7"/><circle cx="18" cy="7" r="1.6"/><circle cx="20" cy="12" r="1.6"/><circle cx="13" cy="17" r="1.6"/></svg>);
     case "lab": return (<svg {...p}><path d="M9 3h6M10 3v6l-5 8a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 17l-5-8V3"/><path d="M7.5 14h9"/></svg>);

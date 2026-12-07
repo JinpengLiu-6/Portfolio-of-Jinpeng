@@ -24,7 +24,7 @@ function MissionControl({ openModule }) {
 
   const stats = [
     { k: experience.length, label: t("mission.roles", "Roles"), mod: "experience" },
-    { k: projects.length, label: t("mission.products", "Products"), mod: "projects" },
+    { k: projects.length, label: t("mission.products", "Projects"), mod: "projects" },
     { k: skills.length, label: t("mission.skills", "Skills"), mod: "skills" },
     { k: profile.languages.length, label: t("mission.languages", "Languages"), mod: "languages" },
   ];
@@ -43,7 +43,8 @@ function MissionControl({ openModule }) {
         </div>
         <p className="mc-tag">{profile.tagline}</p>
         <div className="mc-links">
-          <a className="mc-link" href={"mailto:" + profile.contact.email}><Icon name="mail" size={15} /> Email</a>
+          <button type="button" className="mc-link mc-work-link" onClick={() => openModule("projects")}><Icon name="lab" size={15} /> {t("mission.work", "View portfolio")}</button>
+          <a className="mc-link" href={"mailto:" + profile.contact.email}><Icon name="mail" size={15} /> {t("mission.email", "Email")}</a>
           <a className="mc-link" href={profile.contact.github} target="_blank" rel="noreferrer"><Icon name="github" size={15} /> GitHub</a>
           <a className="mc-link" href={profile.contact.linkedin} target="_blank" rel="noreferrer"><Icon name="linkedin" size={15} /> LinkedIn</a>
         </div>
@@ -56,12 +57,14 @@ function MissionControl({ openModule }) {
             <span className="jp-chip"><Icon name="pin" size={12} /> {profile.status.location}</span>
           </div>
           <div className="mc-count">
-            <span className="mc-count-n disp"><CountUp to={days} /></span>
-            <span className="mc-count-l">{t("mission.days", "days until available")}<br /><b>{t("mission.date", "12 Sep 2026")}</b></span>
+            {days > 0 ? <>
+              <span className="mc-count-n disp"><CountUp to={days} /></span>
+              <span className="mc-count-l">{t("mission.days", "days until available")}<br /><b>{window.JP_I18N.formatDate(avail)}</b></span>
+            </> : <strong className="mc-available disp">{t("mission.availableNow", "Available now")}</strong>}
           </div>
           <div className="mc-status-meta">
             <div><span className="mc-k">{t("mission.seeking", "Seeking")}</span><span>{profile.status.seeking}</span></div>
-            <div><span className="mc-k">{t("mission.mobility", "Mobility")}</span><span>{profile.status.relocation}</span></div>
+            <div><span className="mc-k">{t("mission.market", "Preferred market")}</span><span>{profile.status.targetMarket}</span></div>
           </div>
         </div>
 
@@ -80,7 +83,7 @@ function MissionControl({ openModule }) {
           <div className="mc-clock-tz">{profile.status.location} · {parisTz}</div>
           <div className="mc-now">
             <span className="mc-k">{t("mission.now", "Now")}</span>
-            <span>{t("mission.nowText", "Building user-centered digital products by combining interface design, business understanding, and technical implementation.")}</span>
+            <span>{t("mission.nowText", "I'm interested in what players learn from a move: a bridge that holds, a vote that stays secret, or a teammate who needs help.")}</span>
           </div>
         </div>
 
@@ -98,7 +101,7 @@ function MissionControl({ openModule }) {
           <div className="mc-cta-ico"><Icon name="ai" size={20} /></div>
           <div>
             <div className="mc-cta-h">{t("mission.askTitle", "Ask the Recruiter Assistant")}</div>
-            <div className="mc-cta-s">{t("mission.askSub", "Get instant answers about Jinpeng's fit, stack & experience.")}</div>
+            <div className="mc-cta-s">{t("mission.askSub", "Ask about Jinpeng's game design work, prototypes and availability.")}</div>
           </div>
           <Icon name="arrow" size={18} />
         </button>
@@ -147,10 +150,16 @@ function LanguagesModule() {
 
 /* ---------------- EXPERIENCE DATABASE ---------------- */
 function ExperienceDB() {
-  const { experience } = window.JP;
+  const { experience, projects } = window.JP;
   const t = window.JP_I18N ? window.JP_I18N.t : (key, fallback) => fallback || key;
   const [sel, setSel] = uS1(experience[0].id);
   const cur = experience.find((e) => e.id === sel);
+  const [readingCase, setReadingCase] = uS1(false);
+  const project = cur.projectId && projects.find((p) => p.id === cur.projectId);
+
+  if (readingCase && project) {
+    return <CaseStudy proj={project} onBack={() => setReadingCase(false)} backLabel={t("experience.back", "Back to experience")} />;
+  }
 
   return (
     <div className="jp-mod exp">
@@ -180,6 +189,7 @@ function ExperienceDB() {
           <div className="exp-d-kind jp-chip" style={{ borderColor: "var(--line-2)" }}>{cur.kind}</div>
           <h2 className="exp-d-co disp">{cur.company}</h2>
           <div className="exp-d-ti">{cur.title}</div>
+          {project && <div className="exp-project-date mono">{cur.period} · {cur.location}</div>}
           <p className="exp-d-sum">{cur.summary}</p>
           <div className="exp-d-points">
             {cur.points.map((p, i) => (
@@ -192,6 +202,14 @@ function ExperienceDB() {
           <div className="exp-d-stack">
             {cur.stack.map((s) => <span key={s} className="jp-chip">{s}</span>)}
           </div>
+          {project && (
+            <div className="exp-project-actions">
+              <button type="button" className="cs-action" onClick={() => setReadingCase(true)}>
+                {project.name} <Icon name="arrow" size={16} />
+              </button>
+              {cur.eventUrl && <a className="jp-link" href={cur.eventUrl} target="_blank" rel="noopener">{t("experience.event", "Event and teams")}</a>}
+            </div>
+          )}
         </div>
       </div>
     </div>
@@ -304,7 +322,6 @@ function EducationModule() {
 function ContactModule() {
   const { profile } = window.JP;
   const t = window.JP_I18N ? window.JP_I18N.t : (key, fallback) => fallback || key;
-  const targets = t("contact.targets", "Front-End Engineering|Software Engineering|Full-Stack Development|Product Engineering").split("|");
   const links = [
     { icon: "mail", label: "Email", value: profile.contact.email, href: "mailto:" + profile.contact.email },
     { icon: "github", label: "GitHub", value: "github.com/JinpengLiu-6", href: profile.contact.github },
@@ -316,10 +333,10 @@ function ContactModule() {
     <div className="jp-mod contact">
       <div className="contact-hero">
         <div className="jp-eyebrow"><Icon name="mail" size={13} /> {t("contact.eyebrow", "CONTACT.APP")}</div>
-        <h1 className="contact-title disp">{t("contact.title", "Let's build useful products.")}</h1>
-        <p className="contact-sub">{t("contact.subtitle", "I am open to 2026 opportunities in:")}</p>
+        <h1 className="contact-title disp">{t("contact.title", "Get in touch")}</h1>
+        <p className="contact-sub">{profile.status.state}</p>
         <div className="contact-targets">
-          {targets.map((t) => <span key={t} className="jp-chip">{t}</span>)}
+          {profile.resume.focus.map((focus) => <span key={focus} className="jp-chip">{focus}</span>)}
         </div>
       </div>
       <div className="contact-grid">
