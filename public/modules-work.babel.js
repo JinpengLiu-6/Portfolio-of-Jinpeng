@@ -32,8 +32,8 @@ function ProjectLab() {
     <div className="jp-mod pl">
       <div className="jp-mod-head">
         <div className="jp-eyebrow"><Icon name="lab" size={13} /> {t("projects.eyebrow", "PROJECT LABORATORY")}</div>
-        <h1 className="jp-h1">{t("projects.title", "Games & selected projects")}</h1>
-        <p className="jp-sub">{t("projects.subtitle", "Puzzle levels, social deduction and co-op play, alongside earlier work in product design and engineering.")}</p>
+        <h1 className="jp-h1">{t("projects.title", "Software, AI tools & games")}</h1>
+        <p className="jp-sub">{t("projects.subtitle", "A selection of web applications, an AI usage tracker concept, puzzle levels and multiplayer games.")}</p>
       </div>
       <div className="pl-gallery">
         {projects.map((p) => (

@@ -6,16 +6,15 @@
   const profile = {
     name: "Jinpeng Liu",
     handle: "jinpeng",
-    role: "Game Designer",
+    roles: ["Software Engineer", "AI Engineer", "Game Designer"],
     avatar: "/jinpeng-portrait.png",
-    tagline: "I design game rules and levels. In Path Drop, players turn falling blocks into a bridge their traveller can walk across.",
+    tagline: "I build web applications and automate manual work with Python. This portfolio brings together my experiments with AI assistants and my multiplayer games.",
     identity:
-      "I turn a rule into a playable prototype, then look at what the player can see, choose and learn from each move.",
+      "I care about both sides of a system: whether it gives the right result and whether the person using it can make sense of that result.",
     status: {
-      state: "Seeking game design roles in mainland China",
+      state: "Open to roles in France and China",
       availableFrom: "2026-09-12",
-      seeking: "Gameplay, systems and level design",
-      targetMarket: "Mainland China",
+      targetMarket: "France and China",
       location: "Paris, France",
       relocation: "Open to relocation",
     },
@@ -28,40 +27,33 @@
     about: {
       title: "About Jinpeng",
       short:
-        "I like the moment a player figures out a rule by trying it.",
+        "I like starting with the person who has to use what I build. Sometimes that's a payroll specialist, sometimes a recruiter, sometimes a player.",
       paragraphs: [
-        "I studied computer science and human-computer interaction in France. My engineering background lets me try out a design myself and see how a rule feels in play.",
-        "I designed and built Path Drop, a WeChat puzzle game with 30 levels. The first level gives players a gap and a straight block. When the traveller walks across, they see what counts as a bridge.",
-        "In my online adaptation of Avalon, everyone needs to know when voting is over, but nobody should see another player's ballot. Deciding what to reveal is as much a design choice as setting the rules of a round.",
-        "I'm looking for game design roles in mainland China, especially in gameplay, systems and level design.",
+        "I studied computer science and human-computer interaction in France. At HXD Expertise, I wrote a Python tool that converts attendance exports into payroll templates. It cut preparation time per company from about three hours to ten minutes.",
+        "In AI engineering, I'm interested in what makes a model useful inside an application. This portfolio's recruiter assistant gives a language model my project and experience notes when a model is available. If it isn't, the assistant can still answer common questions locally.",
+        "I also design games. In Path Drop, the first level gives the player a gap and a straight block. Watching the traveller cross the bridge teaches the rule without a separate explanation.",
+        "I'm based in Paris and looking in both France and China. My main targets are Software Engineer and AI Engineer roles, and I'm also open to game design opportunities.",
       ],
       tags: [
-        "Gameplay design",
-        "Puzzle levels",
-        "Multiplayer systems",
-        "Playable prototypes",
-        "Player experience",
+        "Full-stack development",
+        "Python automation",
+        "AI applications",
+        "Game design",
+        "Human-computer interaction",
       ],
     },
     resume: {
       title: "Resume Preview",
       summary:
-        "Game designer seeking a role in mainland China, with a background in computer science and human-computer interaction.",
+        "Software Engineer and AI Engineer roles are my main focus in France and China. I'm also open to game design opportunities.",
       body:
-        "I designed and built Path Drop, a 30-level WeChat puzzle game, and adapted Avalon's hidden roles and voting for online play. At the Paris AI Gaming Hack, I built the character selection screen, lobby and combat interface for Goblin King Heist.",
-      focus: [
-        "Gameplay design",
-        "Systems design",
-        "Level design",
-        "Playable prototypes",
-      ],
+        "I built a full-stack booking site for Bunsik Dragon and automated payroll preparation at HXD Expertise. My own projects include a portfolio assistant with optional model integration and Path Drop, a WeChat puzzle game with 30 levels.",
       strength:
-        "I can take a rule from paper to a playable build and make its outcome clear to the player.",
+        "I can follow a problem from the interface down to the data, then test the result against what a person actually needs to do.",
       quickSummary: [
-        { k: "Gameplay", v: "Puzzle mechanics, level progression" },
-        { k: "Multiplayer", v: "Hidden information, voting, player feedback" },
-        { k: "Prototyping", v: "Cocos Creator, TypeScript, Figma" },
-        { k: "Engineering", v: "React, Vue.js, Java, Python" },
+        { k: "Software", v: "React, Vue.js, Spring Boot, Python automation" },
+        { k: "Applied AI", v: "Model integration, prompt context, local fallback" },
+        { k: "Games", v: "Puzzle levels, multiplayer systems, Cocos Creator" },
       ],
       downloadLabel: "Download CV",
     },
@@ -666,7 +658,7 @@
   const terminal = {
     prompt: "jinpeng@portfolio:~$",
     mission:
-      "I design rules players can learn by acting on them. In Path Drop, the first bridge teaches the goal when the traveller walks across it.",
+      "I build software people can rely on, whether they're preparing payroll, asking about a project or voting in a game.",
     strengths: [
       "frontend-development",
       "ui-design",
@@ -677,7 +669,7 @@
       "problem-solving",
     ],
     why:
-      "I can design a mechanic, build it and see whether the player gets the feedback they need. My puzzle and multiplayer projects show both the rules and how they feel in play.",
+      "At HXD Expertise I turned a three-hour payroll task into a ten-minute one. In my own work I bring the same attention to what happens when a model is unavailable or a player loses their connection.",
   };
 
   const modules = [

@@ -218,8 +218,8 @@ a.jp-dock-item:focus-visible .jp-dock-tip { opacity: 1; transform: translateX(-5
   padding: 8px 18px calc(112px + env(safe-area-inset-bottom));
 }
 .jp-ios-hero {
-  position: relative; display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 14px;
-  align-items: center; min-height: 126px; padding: 18px;
+  position: relative; display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 6px 14px;
+  align-items: center; min-height: 126px; padding: 18px 18px 13px;
   width: 100%; color: var(--tx-0); text-align: left; font-family: var(--f-sans); cursor: pointer;
   border-radius: 30px; overflow: hidden;
   background: rgba(255,255,255,0.075);
@@ -242,8 +242,9 @@ a.jp-dock-item:focus-visible .jp-dock-tip { opacity: 1; transform: translateX(-5
 .jp-ios-kicker { font-size: 10px; letter-spacing: 0.18em; color: var(--ac-bright); text-transform: uppercase; }
 .jp-ios-name { margin-top: 5px; font-size: 27px; font-weight: 700; letter-spacing: 0; }
 .jp-ios-role { margin-top: 4px; font-size: 13px; line-height: 1.35; color: var(--tx-1); }
+.jp-ios-role > span { white-space: nowrap; }
 .jp-ios-date {
-  position: absolute; right: 16px; bottom: 13px; z-index: 1;
+  grid-column: 2; justify-self: end; z-index: 1;
   font-size: 10.5px; color: var(--tx-2);
 }
 .jp-ios-widget {

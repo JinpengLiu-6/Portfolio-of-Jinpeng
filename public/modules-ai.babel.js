@@ -15,10 +15,11 @@ Answer in ${window.JP_LANG === "zh" ? "Chinese" : "English"} unless the visitor 
 
 PROFILE
 Name: ${profile.name}
-Role focus: ${profile.role}
+Target roles, in priority order: ${window.JP_I18N.roleList(profile.roles)}
 Tagline: ${profile.tagline}
 Core identity: ${profile.identity}
-Status: ${profile.status.state}. Available from: ${profile.status.availableFrom}. Design focus: ${profile.status.seeking}. Preferred job market: ${profile.status.targetMarket}. Current location: ${profile.status.location}. ${profile.status.relocation}.
+Status: ${profile.status.state}. Available from: ${profile.status.availableFrom}. Target markets: ${profile.status.targetMarket}. Current location: ${profile.status.location}. ${profile.status.relocation}.
+About his work: ${profile.about.paragraphs.join(" ")}
 Education: ${profile.education.map((e) => e.degree + " (" + e.school + ")").join("; ")}.
 Languages: ${profile.languages.map((l) => `${l.name} / ${l.nativeName} (${l.level})`).join("; ")}.
 Contact: ${profile.contact.email}, ${profile.contact.phone}, GitHub ${profile.contact.github}, LinkedIn ${profile.contact.linkedin}.
@@ -33,14 +34,17 @@ SKILLS: ${sk}`;
 }
 
 function localAssistantAnswer(question) {
-  const { profile, experience, projects, skills } = window.JP;
+  const { profile, experience, skills } = window.JP;
   const lang = window.JP_LANG === "zh" ? "zh" : "en";
   const q = question.toLowerCase();
   const has = (...words) => words.some((w) => q.includes(w));
-  const topProjects = projects.slice(0, 4).map((p) => p.name).join(lang === "zh" ? "、" : ", ");
   const frontSkills = skills.filter((s) => s.cat === "frontend").slice(0, 6).map((s) => s.name).join(", ");
   const latestExp = experience[0];
   const zh = lang === "zh";
+  const targets = window.JP_I18N.roleList(profile.roles);
+  const careerAnswer = zh
+    ? `他在${profile.status.targetMarket}寻找工作，求职方向依次是${targets}。`
+    : `He is looking in ${profile.status.targetMarket}. His target roles, in order, are ${targets}.`;
   const since = window.JP_I18N.formatDate(new Date(profile.status.availableFrom + "T00:00:00"));
 
   if (has("contact", "email", "linkedin", "github", "phone number", "get in touch", "联系", "邮箱", "电话")) return zh
@@ -55,15 +59,23 @@ function localAssistantAnswer(question) {
   if (has("hackathon", "gaming hack", "黑客松", "goblin king heist", "red box")) return zh
     ? "他作为 Red Box 队员参加了巴黎 AI 游戏黑客松。他在 Goblin King Heist 中负责选角、大厅和战斗界面，让玩家能看到队友状态、首领预警和技能冷却。"
     : "He joined team Red Box at the Paris AI Gaming Hack. On Goblin King Heist he built the character selection screen, lobby and combat interface, including teammate status, boss warnings and ability cooldowns.";
-  if (has("available", "availability", "when can", "start date", "start work", "where", "based", "relocat", "到岗", "入职", "开始工作", "可用", "时间", "哪里", "地点", "异地")) return zh
-    ? `他目前在${profile.status.location}，优先考虑${profile.status.targetMarket}的游戏策划岗位，${profile.status.relocation}。可到岗日期是${since}。`
-    : `He is based in ${profile.status.location} and is looking primarily in ${profile.status.targetMarket} for game design work. He is ${profile.status.relocation.toLowerCase()} and has listed ${since} as his earliest start date.`;
+  if (has("available to work", "availability", "when can", "when is he available", "start date", "start work", "where", "based", "relocat", "到岗", "入职", "开始工作", "哪里", "地点", "异地") || (has("france", "china", "法国", "中国") && has("job", "role", "position", "opportunit", "work", "工作", "机会", "岗位"))) return zh
+    ? `他现居${profile.status.location}。${careerAnswer}可到岗日期是${since}，也可以异地工作或搬迁。`
+    : `He is based in ${profile.status.location}. ${careerAnswer} His earliest start date is ${since}, and he is open to relocation.`;
+  if (has("looking for", "applying", "target roles", "which roles", "what roles", "seeking", "job search", "求职", "在找", "想投", "投递")) return careerAnswer;
   if (has("frontend", "front-end", "front end", "react", "前端")) return zh
-    ? `他有前端开发经历，用过 ${frontSkills}。他现在优先在国内找游戏策划岗位，也用工程能力验证玩法和制作可玩原型。`
-    : `He has front-end experience with ${frontSkills}. His current job search is for game design roles in mainland China. He uses his engineering skills to prototype mechanics and test how they play.`;
-  if (has("game design", "gameplay", "level design", "systems design", "job", "seeking", "游戏策划", "玩法", "系统策划", "关卡", "求职", "岗位")) return zh
-    ? `他优先在${profile.status.targetMarket}寻找游戏策划岗位，关注${profile.status.seeking}。《搭路吧》展示关卡设计，《阿瓦隆》展示隐藏信息和多人表决的设计。`
-    : `He is seeking game design work in ${profile.status.targetMarket}, with a focus on gameplay, systems and levels. Path Drop shows his puzzle level design. Avalon shows how he handles hidden information and multiplayer votes.`;
+    ? `他有前端开发经历，用过 ${frontSkills}。在 Bunsik Dragon，他还负责 Spring Boot 后端和预订流程。${careerAnswer}`
+    : `His front-end experience includes ${frontSkills}. At Bunsik Dragon he also built the Spring Boot backend and booking flow. ${careerAnswer}`;
+  if (has("software engineer", "software project", "software work", "软件工程", "软件项目")) return zh
+    ? "在 Bunsik Dragon，他用 Vue、Spring Boot 和 MySQL 独立开发了餐厅网站与预订后台。在 HXD Expertise，他写的 Python 工具把每家公司的薪资准备时间从约三小时缩短到十分钟。"
+    : "He built Bunsik Dragon's booking site and admin tools with Vue, Spring Boot and MySQL. At HXD Expertise, his Python automation cut payroll preparation from about three hours to ten minutes per company.";
+  if (/\b(?:ai|llms?)\b/i.test(q) || has("quotaclock", "人工智能", "大模型", "语言模型")) return zh
+    ? "他的 AI 应用实践包括本站招聘助手：有模型可用时，用作品集资料构建提示词；没有模型时，常见问题仍可在本地回答。另一个例子是 QuotaClock，一个帮助开发者看懂 AI 工具用量和剩余额度的扩展原型。"
+    : "This portfolio assistant supplies project and experience notes to a language model when one is available, with local answers for common questions when it isn't. QuotaClock is another example: a browser extension concept for making AI tool usage and quotas visible.";
+  if (has("game design", "gameplay", "level design", "systems design", "游戏策划", "玩法", "系统策划", "关卡")) return zh
+    ? "他仍考虑游戏策划岗位。《搭路吧》展示了益智关卡和新手引导，《阿瓦隆》则展示了联机玩法中如何处理隐藏身份和匿名投票。"
+    : "He is also open to game design roles. Path Drop shows his puzzle levels and onboarding, while Avalon shows how he handles hidden roles and private voting in a multiplayer game.";
+  if (has("job", "position", "opportunit", "hiring", "岗位", "职业方向", "找工作")) return careerAnswer;
 
   if (lang === "zh") {
     if (has("full-stack", "backend", "后端", "全栈", "spring", "java", "python")) {
@@ -76,7 +88,7 @@ function localAssistantAnswer(question) {
       return "他有计算机科学和人机交互背景，在 Airbus ACS 项目中做过访谈和 Figma 原型。这些经验也用在游戏里，例如让《搭路吧》的玩家通过小方的行走直观看懂通关条件。";
     }
     if (has("project", "work", "case", "portfolio", "项目", "作品", "案例")) {
-      return `他的作品包括 ${topProjects}。可以在项目实验室看到关卡、多人投票、合作战斗界面的案例和游戏截图，也能回顾早期的产品与工程项目。`;
+      return "Bunsik Dragon 的预订系统是他的全栈开发项目。本站招聘助手和 QuotaClock 原型展示了他的 AI 应用实践，《搭路吧》和《阿瓦隆》则是他的游戏作品。";
     }
     if (has("experience", "intern", "经历", "实习", "工作")) {
       return `最近的经历是 ${latestExp.company} 的${latestExp.title}，主要做产品化前端和业务工具。除此之外，他还有 Bunsik 的全栈实习、Yosful 的后端/云协作，以及早期 Python 数据实习经验。`;
@@ -87,7 +99,7 @@ function localAssistantAnswer(question) {
     if (has("education", "school", "degree", "教育", "学校", "学历", "硕士", "本科")) {
       return `他的教育背景是计算机科学本科和人机交互硕士。硕士阶段来自图卢兹第三大学和法国国立民航大学，方向聚焦 HCI、UX 研究、原型和前端开发。`;
     }
-    return "Jinpeng 目前优先寻找国内的游戏策划岗位。他用可玩原型验证规则，代表作有微信益智游戏《搭路吧》和联机版《阿瓦隆》。你可以问我具体项目、经历或联系方式。";
+    return careerAnswer + "你可以问我他的软件项目、AI 应用实践或游戏作品。";
   }
 
   if (has("full-stack", "backend", "spring", "java", "python")) {
@@ -100,7 +112,7 @@ function localAssistantAnswer(question) {
     return "He studied human-computer interaction and used interviews and Figma prototypes on Airbus ACS. He also applies that background to games: in Path Drop, the traveller walking across the bridge gives the player a visible test of the win condition.";
   }
   if (has("project", "work", "case", "portfolio")) {
-    return `Representative projects include ${topProjects}. The portfolio covers puzzle levels, multiplayer voting and co-op combat interfaces alongside earlier product and engineering work.`;
+    return "For software work, see the Bunsik Dragon booking system. For AI applications, explore this assistant and the QuotaClock prototype. Path Drop and Avalon show his game design work.";
   }
   if (has("experience", "intern", "role", "work")) {
     return `His latest experience is ${latestExp.title} at ${latestExp.company}, focused on productized frontend and business tools. He also has full-stack, backend/cloud, and Python data internship experience.`;
@@ -111,21 +123,21 @@ function localAssistantAnswer(question) {
   if (has("education", "school", "degree", "master", "bachelor")) {
     return `His background combines a Computer Science bachelor's degree with a master's degree in Human-Computer Interaction, focused on UX research, prototyping, usability, and frontend development.`;
   }
-  return "Jinpeng is looking primarily for game design work in mainland China. He builds playable prototypes to test rules, from Path Drop's puzzles to Avalon's private ballots. You can ask about a specific project, his experience or his contact details.";
+  return careerAnswer + " You can ask about his software projects, applied AI work or games.";
 }
 
 function AssistantModule() {
   const t = window.JP_I18N ? window.JP_I18N.t : (key, fallback) => fallback || key;
   const hasLiveModel = !!(window.claude && window.claude.complete);
   const suggested = [
-    t("assistant.suggest.0", "What kind of game design role is Jinpeng looking for?"),
-    t("assistant.suggest.1", "How does Path Drop teach its first level?"),
-    t("assistant.suggest.2", "What did he build at the Paris hackathon?"),
+    t("assistant.suggest.0", "What roles is Jinpeng looking for?"),
+    t("assistant.suggest.1", "Which projects show his software engineering skills?"),
+    t("assistant.suggest.2", "What AI applications has he worked on?"),
     t("assistant.suggest.3", "When is he available, and where?"),
     t("assistant.suggest.4", "How does Avalon keep votes private?"),
   ];
   const [msgs, setMsgs] = uSA(() => [
-    { role: "assistant", text: t("assistant.hello", "Hi, I'm Jinpeng's recruiter assistant. Ask about his job search, the levels in Path Drop or his contribution at the Paris hackathon.") },
+    { role: "assistant", text: t("assistant.hello", "Hi, I'm Jinpeng's recruiter assistant. Ask about his job search, his Python automation work or how he connects a language model to this portfolio.") },
   ]);
   const [input, setInput] = uSA("");
   const [busy, setBusy] = uSA(false);
@@ -266,10 +278,10 @@ function ConsoleModule({ openModule }) {
         { t: "kv", k: "status", v: tr("terminal.help.status", "availability") },
         { t: "kv", k: "clear", v: tr("terminal.help.clear", "clear the console") }] };
       case "whoami": return { lines: [
-        { t: "out", c: `${profile.name} - ${profile.role}` },
+        { t: "out", c: `${profile.name} - ${profile.roles.join(" · ")}` },
         { t: "dim", c: profile.tagline },
         { t: "kv", k: tr("terminal.whoami.identity", "identity"), v: profile.identity },
-        { t: "kv", k: tr("terminal.whoami.focus", "focus"), v: profile.resume.focus.slice(0, 3).join(" / ") },
+        { t: "kv", k: tr("terminal.whoami.focus", "focus"), v: window.JP_I18N.roleList(profile.roles) },
         { t: "kv", k: tr("terminal.whoami.latest", "latest"), v: `${experience[0].title} @ ${experience[0].company}` },
         { t: "kv", k: tr("terminal.whoami.stack", "stack"), v: skills.slice(0, 8).map((s) => s.name).join(" / ") },
         { t: "kv", k: tr("terminal.whoami.available", "available"), v: `${startDate} · ${profile.status.location}` },
@@ -288,7 +300,7 @@ function ConsoleModule({ openModule }) {
       }
       case "open": {
         if (a === "current-focus.md") {
-          return { lines: [{ t: "out", c: tr("terminal.focusTitle", "Current focus:") }, ...profile.resume.focus.map((f) => ({ t: "out", c: `* ${f}` }))] };
+          return { lines: [{ t: "out", c: tr("terminal.focusTitle", "Current focus:") }, ...profile.roles.map((role) => ({ t: "out", c: `* ${role}` }))] };
         }
         const target = findModule(a);
         if (target) return { lines: [{ t: "ok", c: `${tr("terminal.launching", "launching")} ${target.name}...` }], action: () => openModule(target.id) };

@@ -79,7 +79,11 @@ function MobileOS({ modules, profile, win, now, openModule, closeWin, openPalett
           <div className="jp-ios-hero-copy">
             <div className="jp-ios-kicker mono">Jinpeng OS</div>
             <div className="jp-ios-name disp">{profile.name}</div>
-            <div className="jp-ios-role">{profile.role}</div>
+            <div className="jp-ios-role">
+              {profile.roles.map((role, i) => <React.Fragment key={role}>
+                {i > 0 && " · "}<span>{role}</span>
+              </React.Fragment>)}
+            </div>
           </div>
           <div className="jp-ios-date mono">{date}</div>
         </button>

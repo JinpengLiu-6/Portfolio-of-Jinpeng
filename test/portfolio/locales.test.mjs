@@ -22,18 +22,25 @@ const localized = (english, chinese) => {
   assert.match(chinese, /\p{Script=Han}/u);
 };
 
-test('job focus and job market are localized and separate from current location', () => {
+test('software comes first in both languages and both job markets are distinct from the current location', () => {
   assert.equal(en.lang, 'en');
   assert.equal(zh.lang, 'zh-CN');
   assert.equal(portfolio('zh-Hant').lang, 'zh-CN');
   assert.equal(portfolio('fr-FR').lang, 'en');
-  for (const [view, role, market, location] of [
-    [en, 'Game Designer', 'Mainland China', 'Paris, France'],
-    [zh, '游戏策划', '中国大陆', '法国巴黎'],
+  for (const [view, roles, market, location] of [
+    [en, ['Software Engineer', 'AI Engineer', 'Game Designer'], 'France and China', 'Paris, France'],
+    [zh, ['软件工程师', 'AI 工程师', '游戏策划'], '法国和中国', '法国巴黎'],
   ]) {
-    assert.equal(view.data.profile.role, role);
-    assert.equal(view.data.profile.status.targetMarket, market);
-    assert.equal(view.data.profile.status.location, location);
+    const {profile} = view.data;
+    assert.deepEqual(Array.from(profile.roles), roles);
+    assert.equal(profile.status.targetMarket, market);
+    assert.ok(profile.status.state.includes(market));
+    assert.equal(profile.status.location, location);
+    for (const copy of [profile.about.paragraphs.join(' '), profile.resume.summary]) {
+      const positions = roles.slice(0, 2).map(role => copy.indexOf(role));
+      assert.ok(positions[0] >= 0 && positions[1] > positions[0]);
+      assert.ok(copy.includes(market));
+    }
   }
 });
 

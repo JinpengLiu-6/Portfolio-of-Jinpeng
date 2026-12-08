@@ -50,16 +50,15 @@
       "mission.seeking": "求职方向",
       "mission.market": "意向地区",
       "mission.now": "当前",
-      "mission.nowText": "我关注玩家操作后能读懂什么：桥搭通了没有，自己的投票是否保密，队友何时需要掩护。",
+      "mission.nowText": "我在探索怎么把语言模型接入日常软件，也关心模型暂时不可用时，用户还能完成哪些操作。",
       "mission.education": "教育",
       "mission.askTitle": "询问招聘助手",
-      "mission.askSub": "了解我的游戏策划作品、可玩原型和到岗时间。",
+      "mission.askSub": "了解我的软件项目、AI 应用实践、游戏作品和到岗时间。",
       "about.eyebrow": "关于我.app",
       "about.identity": "核心身份",
       "about.tags": "个人标签",
       "resume.eyebrow": "简历.app",
       "resume.strength": "核心优势",
-      "resume.focus": "主要方向",
       "resume.summary": "快速概览",
       "experience.eyebrow": "经历数据库",
       "experience.rows": "行",
@@ -67,8 +66,8 @@
       "experience.event": "赛事与参赛名单",
       "case.fullImage": "查看原图",
       "projects.eyebrow": "项目实验室",
-      "projects.title": "游戏与项目作品集",
-      "projects.subtitle": "从益智关卡、社交推理到多人合作，也收录了早期的产品设计与工程项目。",
+      "projects.title": "软件、AI 工具与游戏作品",
+      "projects.subtitle": "这里收录了 Web 应用、AI 用量工具原型，也有我做过的益智关卡和多人游戏。",
       "projects.open": "打开案例",
       "case.back": "实验室",
       "case.problem": "问题",
@@ -97,12 +96,12 @@
       "assistant.title": "招聘助手",
       "assistant.status.live": "实时 AI",
       "assistant.status.local": "作品集知识库",
-      "assistant.hello": "你好，我是 Jinpeng 的招聘助手。你可以问我他的求职方向、《搭路吧》的关卡设计，或他在黑客松里具体负责了什么。",
+      "assistant.hello": "你好，我是 Jinpeng 的招聘助手。你可以问我他在找什么岗位、用 Python 解决过什么问题，或他怎样把语言模型接入这个作品集。",
       "assistant.placeholder": "询问 Jinpeng...",
       "assistant.unsure": "我可以根据作品集资料回答项目、经历、技术栈、可用时间和联系方式相关问题。",
-      "assistant.suggest.0": "Jinpeng 想找哪类游戏策划岗位？",
-      "assistant.suggest.1": "《搭路吧》的第一关怎么教玩家搭桥？",
-      "assistant.suggest.2": "他在巴黎黑客松里负责什么？",
+      "assistant.suggest.0": "Jinpeng 目前在找哪些岗位？",
+      "assistant.suggest.1": "哪些项目体现了他的软件工程能力？",
+      "assistant.suggest.2": "他做过哪些 AI 应用？",
       "assistant.suggest.3": "他什么时候可以开始工作？在哪里？",
       "assistant.suggest.4": "《阿瓦隆》怎样让玩家匿名投票？",
       "terminal.sys": "Jinpeng OS - 命令中心  v1.0.0",
@@ -171,38 +170,35 @@
     if (!jp) return;
 
     merge(jp.profile, {
-      role: "游戏策划",
-      tagline: "我设计玩法和关卡。在《搭路吧》里，玩家用落下的方块搭桥，小方能不能走到对岸，就是对这次搭建最直观的反馈。",
-      identity: "我习惯先把规则做成能玩的原型，再看玩家每一步能看到什么、能做什么，以及能从结果里学到什么。",
+      roles: ["软件工程师", "AI 工程师", "游戏策划"],
+      tagline: "我开发 Web 应用，也用 Python 把手工流程自动化。这个作品集还收录了我在 AI 助手和多人游戏上的实践。",
+      identity: "做系统时，我在意两件事：结果是不是对的，用它的人能不能看懂这个结果。",
       status: {
-        state: "求职中，优先国内游戏策划岗位",
-        seeking: "玩法策划、系统策划、关卡策划",
-        targetMarket: "中国大陆",
+        state: "正在寻找法国和中国的工作机会",
+        targetMarket: "法国和中国",
         location: "法国巴黎",
         relocation: "可接受异地工作 / 搬迁",
       },
       about: {
         title: "关于 Jinpeng",
-        short: "我喜欢玩家亲手试一下、突然明白规则的那一刻。",
+        short: "做项目时，我喜欢先弄清楚是谁在用它。有时是每月要处理考勤的同事，有时是想了解项目的招聘者，有时是第一次打开游戏的玩家。",
         paragraphs: [
-          "我在法国学习了计算机科学和人机交互。工程背景让我能自己把想法做出来，亲手试一试一条规则玩起来是什么感觉。",
-          "我独立设计开发了有 30 个主线关卡的微信益智小游戏《搭路吧》。第一关只给玩家一道缺口和一根长条。等小方走过桥面，玩家就知道什么样的路才算搭通。",
-          "把《阿瓦隆》搬到线上时，我关心的是另一种反馈：全桌都要知道投票结束了，但谁也不该看到别人的选票。决定让玩家看到什么，也是回合设计的一部分。",
-          "我目前优先寻找国内的游戏策划岗位，尤其关注玩法、系统和关卡设计。",
+          "我在法国学了计算机科学和人机交互。在 HXD Expertise，我写了一个 Python 工具，把导出的考勤数据直接转成薪资模板。原来每家公司要花大约三小时准备，现在约十分钟就能完成。",
+          "在 AI 工程上，我感兴趣的是怎样让模型在具体的软件里帮上忙。比如这个作品集的招聘助手：有模型可用时，它会把我的项目和经历作为回答依据；没有模型时，常见问题仍然能在本地回答。",
+          "我也做游戏策划。《搭路吧》的第一关只给玩家一道缺口和一根长条。看到小方从自己搭的桥上走过去，玩家就明白了规则。",
+          "我目前住在巴黎，同时看法国和中国的机会。主要求职方向是软件工程师和 AI 工程师，也继续考虑游戏策划岗位。",
         ],
-        tags: ["玩法设计", "益智关卡", "多人系统", "可玩原型", "玩家体验"],
+        tags: ["全栈开发", "Python 自动化", "AI 应用", "游戏策划", "人机交互"],
       },
       resume: {
         title: "简历预览",
-        summary: "游戏策划方向，优先考虑国内岗位，具备计算机科学和人机交互背景。",
-        body: "我独立设计开发了有 30 个主线关卡的微信小游戏《搭路吧》，也把《阿瓦隆》的隐藏身份和投票流程做成了联机玩法。在巴黎 AI 游戏黑客松，我负责 Goblin King Heist 的选角、大厅和战斗界面。",
-        focus: ["玩法策划", "系统策划", "关卡策划", "可玩原型"],
-        strength: "我能把纸面上的规则做成可玩的版本，并通过反馈让玩家看懂自己这一手改变了什么。",
+        summary: "我主要在法国和中国寻找软件工程师、AI 工程师岗位，也考虑游戏策划机会。",
+        body: "我为 Bunsik Dragon 开发了支持预订的全栈网站，在 HXD Expertise 自动化了薪资数据准备流程。个人作品包括可接入语言模型的招聘助手，以及有 30 个主线关卡的微信益智游戏《搭路吧》。",
+        strength: "我能从界面一路追到背后的数据，再用真实任务检验结果是否好用。",
         quickSummary: [
-          { k: "玩法", v: "益智机制、关卡推进" },
-          { k: "多人系统", v: "隐藏信息、投票、玩家反馈" },
-          { k: "原型", v: "Cocos Creator、TypeScript、Figma" },
-          { k: "工程", v: "React、Vue.js、Java、Python" },
+          { k: "软件工程", v: "React、Vue.js、Spring Boot、Python 自动化" },
+          { k: "AI 应用", v: "模型接入、提示词上下文、本地备用回答" },
+          { k: "游戏", v: "益智关卡、多人系统、Cocos Creator" },
         ],
         downloadLabel: "下载简历",
       },
@@ -455,9 +451,9 @@
     byId(jp.skills)["ai-dev"].blurb = "使用 AI 工具加速实现，同时保持产品判断。";
 
     merge(jp.terminal, {
-      mission: "我希望玩家能通过操作理解规则。《搭路吧》的第一座桥就是教学：小方走过去，玩家就知道自己做对了什么。",
+      mission: "我想做让人用得放心的软件，不论对方是在准备薪资数据、询问项目经历，还是在一局游戏里投票。",
       strengths: ["前端开发", "UI 设计", "产品思维", "UX 研究", "全栈理解", "AI 辅助开发", "问题解决"],
-      why: "我能设计机制、实现原型，再判断玩家收到的反馈够不够清楚。我的益智和多人游戏既展示规则，也展示实际玩起来的效果。",
+      why: "在 HXD Expertise，我把约三小时的薪资准备流程缩短到十分钟。做自己的项目时，我也会考虑模型暂时不可用、玩家突然掉线这些实际情况。",
     });
 
     const modules = byId(jp.modules);
@@ -477,10 +473,10 @@
 
   if (lang === "zh") {
     applyZh();
-    document.title = "Jinpeng Liu | 游戏策划作品集";
+    document.title = "Jinpeng Liu | 软件工程、AI 与游戏作品集";
     for (const meta of document.querySelectorAll('meta[property="og:title"]')) meta.content = document.title;
     for (const meta of document.querySelectorAll('meta[name="description"], meta[property="og:description"]')) {
-      meta.content = "Jinpeng Liu 的游戏策划作品集，收录益智关卡、多人系统和可玩原型，优先寻找国内游戏策划岗位。";
+      meta.content = "Jinpeng Liu 的个人作品集：软件工程、AI 应用与游戏设计。现居巴黎，在法国和中国寻找软件工程师、AI 工程师和游戏策划岗位。";
     }
   }
 
@@ -490,5 +486,6 @@
     lang,
     t,
     formatDate,
+    roleList: (roles) => roles.join(lang === "zh" ? "、" : ", "),
   };
 })();

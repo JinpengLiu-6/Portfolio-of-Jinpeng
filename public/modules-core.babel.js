@@ -38,7 +38,7 @@ function MissionControl({ openModule }) {
           <div>
             <div className="jp-eyebrow"><Icon name="dot" size={12} /> {t("mission.eyebrow", "MISSION CONTROL")}</div>
             <h1 className="mc-name disp">{profile.name}</h1>
-            <p className="mc-role">{profile.role}</p>
+            <p className="mc-role">{profile.roles.join(" · ")}</p>
           </div>
         </div>
         <p className="mc-tag">{profile.tagline}</p>
@@ -63,8 +63,8 @@ function MissionControl({ openModule }) {
             </> : <strong className="mc-available disp">{t("mission.availableNow", "Available now")}</strong>}
           </div>
           <div className="mc-status-meta">
-            <div><span className="mc-k">{t("mission.seeking", "Seeking")}</span><span>{profile.status.seeking}</span></div>
-            <div><span className="mc-k">{t("mission.market", "Preferred market")}</span><span>{profile.status.targetMarket}</span></div>
+            <div><span className="mc-k">{t("mission.seeking", "Seeking")}</span><span>{window.JP_I18N.roleList(profile.roles)}</span></div>
+            <div><span className="mc-k">{t("mission.market", "Job markets")}</span><span>{profile.status.targetMarket}</span></div>
           </div>
         </div>
 
@@ -83,7 +83,7 @@ function MissionControl({ openModule }) {
           <div className="mc-clock-tz">{profile.status.location} · {parisTz}</div>
           <div className="mc-now">
             <span className="mc-k">{t("mission.now", "Now")}</span>
-            <span>{t("mission.nowText", "I'm interested in what players learn from a move: a bridge that holds, a vote that stays secret, or a teammate who needs help.")}</span>
+            <span>{t("mission.nowText", "I'm exploring how to use language models in everyday software, including what people can still do when a model is unavailable.")}</span>
           </div>
         </div>
 
@@ -101,7 +101,7 @@ function MissionControl({ openModule }) {
           <div className="mc-cta-ico"><Icon name="ai" size={20} /></div>
           <div>
             <div className="mc-cta-h">{t("mission.askTitle", "Ask the Recruiter Assistant")}</div>
-            <div className="mc-cta-s">{t("mission.askSub", "Ask about Jinpeng's game design work, prototypes and availability.")}</div>
+            <div className="mc-cta-s">{t("mission.askSub", "Ask about Jinpeng's software projects, AI applications, games and availability.")}</div>
           </div>
           <Icon name="arrow" size={18} />
         </button>
@@ -270,9 +270,9 @@ function ResumeModule() {
         </div>
 
         <div className="jp-card resume-panel">
-          <div className="resume-k">{t("resume.focus", "Main focus")}</div>
+          <div className="resume-k">{t("mission.seeking", "Target roles")}</div>
           <div className="resume-focus">
-            {profile.resume.focus.map((f) => <span key={f}>{f}</span>)}
+            {profile.roles.map((role) => <span key={role}>{role}</span>)}
           </div>
         </div>
 
@@ -336,7 +336,7 @@ function ContactModule() {
         <h1 className="contact-title disp">{t("contact.title", "Get in touch")}</h1>
         <p className="contact-sub">{profile.status.state}</p>
         <div className="contact-targets">
-          {profile.resume.focus.map((focus) => <span key={focus} className="jp-chip">{focus}</span>)}
+          {profile.roles.map((role) => <span key={role} className="jp-chip">{role}</span>)}
         </div>
       </div>
       <div className="contact-grid">
